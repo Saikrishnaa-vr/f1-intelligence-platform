@@ -1,5 +1,7 @@
 # One year roadmap
 
+See [project-plan.md](project-plan.md) for milestone exit criteria, sequencing, architecture direction, and optimization guardrails. GitHub milestones are the live status tracker; this roadmap describes the product sequence and weekly cadence.
+
 ## Goal
 
 Deliver a portfolio-ready Formula 1 Intelligence Platform in 7–11 months, with a usable milestone at the end of each phase. The planning baseline is about 11 focused hours a week and 300–500 total hours, matching the existing project estimate. If weekly availability changes, adjust scope and dates instead of compressing validation.
