@@ -19,7 +19,13 @@ Then open `http://127.0.0.1:8000/docs` for the API explorer or `http://127.0.0.1
 
 ## Project notes
 
+- [Project plan, milestone exits, and optimization guardrails](docs/project-plan.md)
+- [Development and coding-agent workflow](docs/development-workflow.md)
 - [One year roadmap and daily workflow](docs/roadmap.md)
+- [Architecture overview and current boundaries](docs/architecture/overview.md)
+- [Optimization review and follow-up triggers](docs/optimization-review.md)
+- [Branching and environment promotion](docs/branching.md)
+- [Milestone progress log](docs/progress.md)
 - [Architecture decision 0001: initial platform shape](docs/decisions/0001-initial-platform-shape.md)
 
 ## Product direction

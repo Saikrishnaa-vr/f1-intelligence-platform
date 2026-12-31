@@ -1,27 +1,37 @@
 # Copilot instructions
 
-## Project
+## Project context
 
-This is the Formula 1 Intelligence Platform, a Python 3.11+ project using FastAPI. Read `README.md`, `docs/roadmap.md`, and the relevant work package before making changes.
+The Formula 1 Intelligence Platform is a portfolio project that will grow from a reliable race results explorer into prediction, driver analytics, telemetry and strategy analysis, a grounded knowledge assistant, and bounded agent workflows. The current application is a small Python 3.11+ FastAPI scaffold. The first product slice is historical classified race results from Jolpica F1 JSON, behind source-neutral domain models. Read `README.md`, `docs/project-plan.md`, `docs/roadmap.md`, the relevant architecture decision, and the feature's work package before coding.
 
-## Working rules
+## Mandatory branch workflow
 
-- Keep changes inside the work package's declared file ownership. Do not edit files owned by another parallel package.
-- For parallel work, prefer separate VS Code chats and Git worktrees. Do not have multiple agents edit the same worktree at once.
-- Keep domain models independent from external API response formats. The selected historical results source is Jolpica F1 JSON; FastF1 is deferred for timing and telemetry.
-- Do not invent data fields or source coverage. Link to source documentation and state unknowns.
-- Keep dependencies small and explain any new runtime dependency before adding it.
-- Preserve provenance for imported data and represent unavailable values explicitly.
-- Make the smallest complete change. Avoid broad scaffolding, cloud services, and AI frameworks until a milestone needs them.
-- If a task's contract or dependency is unclear, write down the question and avoid silently deciding behavior that changes user-visible results.
-- Do not claim commands, tests, or runtime checks passed unless they were actually run.
+For every feature or fix:
 
-## Current setup constraints
+1. Check `git status` and preserve existing user changes.
+2. Fetch `origin` and create a new `feat/<short-name>` branch from the latest `origin/develop`.
+3. Keep one feature in one branch. Never edit `develop`, `validate`, or `main` directly. Do not create or push `main`.
+4. Run relevant tests and the repository quality commands before finishing.
+5. Update the feature brief/work package when scope or acceptance criteria change. Update `docs/progress.md` and close the matching GitHub milestone only after its exit criteria have been met and verified.
+6. Do not push, merge, or bypass repository rules unless the user specifically asks. Report the feature branch, changed behavior, test/check results, and next step.
 
-- `uv` is available and manages the project Python interpreter.
-- The `python` command may resolve to a Windows app alias rather than a usable interpreter.
-- Dependency sync currently failed because PyPI DNS/network access was unavailable. Treat package installation and runtime verification as blocked until that changes.
+Promotion is `feat/*` → PR to `develop` → PR from `develop` to `validate` → QA on `validate` → PR from `validate` to production-only `main`. Direct pushes to `develop` are allowed for the owner, but feature branches and pull requests remain the normal workflow. `validate` and `main` have active GitHub rulesets.
 
-## Completion notes
+## Engineering rules
 
-For each work package, summarize files changed, decisions made, evidence links, checks actually run, and open questions. Update `docs/progress.md` only when completing a real project milestone.
+- Keep domain models independent of external API payloads. Keep Jolpica mapping at the source boundary; FastF1 is deferred to timing and telemetry work.
+- Preserve source identifiers and provenance for imported data. Represent unknown or unavailable values explicitly; never infer missing classifications.
+- Inspect existing patterns and contracts before introducing abstractions, dependencies, or storage.
+- Keep dependencies small. Explain a new runtime dependency and update the lock file.
+- Do not add cloud services, orchestration frameworks, vector databases, or broad architecture ahead of a demonstrated milestone need.
+- For data-source claims, use authoritative documentation and label assumptions and unknowns.
+- Add behavior-focused tests at the cheapest useful layer. Do not claim any command passed unless it was run.
+- Keep changes scoped to the assigned feature and declared files. Coordinate before touching another active worktree's files.
+
+## Current developer environment
+
+Use `uv` for project setup and commands. The `python` command may resolve to the Windows app alias. The bootstrap ran successfully with `uv sync --locked --group dev`; see the current README for commands. Re-check the live environment rather than relying on old environment notes.
+
+## Completion report
+
+Report: feature branch; acceptance criteria completed; files and behavior changed; exact commands and results; limitations or open decisions; and one clear next feature step. Only mark a milestone complete after its exit criteria and evidence are recorded in `docs/progress.md`.
