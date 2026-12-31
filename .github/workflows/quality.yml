@@ -1,0 +1,40 @@
+name: quality
+
+on:
+  pull_request:
+    branches: [develop, validate, main]
+  push:
+    branches: [develop, validate, main]
+
+permissions:
+  contents: read
+
+jobs:
+  quality:
+    name: quality
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+
+      - name: Set up Python
+        uses: actions/setup-python@v7.1.0
+        with:
+          python-version: "3.12"
+
+      - name: Set up uv
+        uses: astral-sh/setup-uv@v10.4.2
+        with:
+          enable-cache: true
+
+      - name: Install project and development dependencies
+        run: uv sync --locked --group dev
+
+      - name: Run pre-commit checks
+        run: uv run pre-commit run --all-files
+
+      - name: Run tests
+        run: uv run pytest -q
+
+      - name: Audit installed dependencies
+        run: uv run pip-audit

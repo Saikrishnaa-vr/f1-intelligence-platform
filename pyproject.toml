@@ -1,0 +1,39 @@
+[project]
+name = "f1-intelligence-platform"
+version = "0.1.0"
+description = "An integrated Formula 1 analytics and decision support platform."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "fastapi>=0.115,<1.0",
+    "uvicorn[standard]>=0.34,<1.0",
+]
+
+[dependency-groups]
+dev = [
+    "mypy>=2.4,<3.0",
+    "pip-audit>=2.9,<3.0",
+    "pre-commit>=4.5,<5.0",
+    "pytest>=9.0,<10.0",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/f1_platform"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.isort]
+profile = "black"
+line_length = 100
+src_paths = ["src", "tests"]
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+warn_unused_configs = true

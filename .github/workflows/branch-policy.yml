@@ -1,0 +1,28 @@
+name: branch-policy
+
+on:
+  pull_request:
+    branches: [validate, main]
+
+permissions:
+  contents: read
+
+jobs:
+  branch-policy:
+    name: branch-policy
+    runs-on: ubuntu-latest
+    steps:
+      - name: Enforce promotion path
+        shell: bash
+        env:
+          BASE_BRANCH: ${{ github.base_ref }}
+          HEAD_BRANCH: ${{ github.head_ref }}
+        run: |
+          if [[ "$BASE_BRANCH" == "validate" && "$HEAD_BRANCH" != "develop" ]]; then
+            echo "Pull requests into validate must come from develop (received: $HEAD_BRANCH)."
+            exit 1
+          fi
+          if [[ "$BASE_BRANCH" == "main" && "$HEAD_BRANCH" != "validate" ]]; then
+            echo "Pull requests into main must come from validate (received: $HEAD_BRANCH)."
+            exit 1
+          fi
